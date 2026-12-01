@@ -16,7 +16,7 @@ Noto Serif SC / Noto Sans SC / JetBrains Mono (bundled, OFL).
 | 01 目标与问题 | outcomes; input / output / constraints / goal / assumptions / stop |
 | 02 影片 | four films: **科普** 3:09 cut to *We Never (Remix)*; **精讲** 4:34 Kokoro narration + original score; **进阶** 3:23 captions + score; **实验演示** 1:54 narrated walkthrough recorded from the real lab. Chapters, transcript, “open this frame in the lab” |
 | 03 讲解 | 03.1–03.9: terms, five rules, checker, rounding, metrics, conventions, repairs vs CP-SAT, sum vs max, real checkers; every figure checked by the same checker |
-| 04 课件 | 12 slides with notes, PDF (`slides/out/legality-metrics-slides.pdf`) |
+| 04 课件 | 13 slides with notes, PDF (`slides/out/legality-metrics-slides.pdf`) |
 | 05 实验台 | live checker: drag/keyboard, step-through with pseudocode highlight, presets, fixed toggle, immutable reference, repairs vs CP-SAT optimum |
 | 06 挑战 | 10 challenges, each targets one misconception, graded on state |
 | 07 自测 | 8 self-check questions with explanations (the pre/post study form is on `/study/`) |
