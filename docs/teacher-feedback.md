@@ -8,7 +8,7 @@ for Module 03. "Auto" = checked by a script in this repo; "Manual" = checked by 
 | --- | --- | --- | --- | --- |
 | T01 | lab → module naming | "Module 03 · Legality Metrics" everywhere; upstream id `module01-03-legality-metrics` given once | Manual scan of headers, slides footer, film header | Pass |
 | T02 | duplicated content | Centre-pin HPWL is contrasted with the earlier HPWL lesson's lower-left pins instead of re-teaching HPWL; no repeated chapters | Manual | Pass |
-| T03 | slide page numbers | Every slide shows `Module 03 · p / 12`; web viewer shows the same number | Auto: `slides/build-slides.mjs` (12 PNG = 12 PDF pages, `pdfinfo`) | Pass |
+| T03 | slide page numbers | Every slide shows `Module 03 · p / 13`; web viewer shows the same number | Auto: `slides/build-slides.mjs` (13 PNG = 13 PDF pages, `pdfinfo`) | Pass |
 | T04 | film length | 6:14 in 15 chapters with a chapter list and a 32 s sample; each chapter 15–40 s | Auto: `media/film/clock.zh.json` | Pass (length justified by 15 short chapters; open to the teacher's preference) |
 | T05 | definition / problem statement | Home page card: input, output, constraints, objective, assumptions, stop condition, out of scope | Manual | Pass |
 | T06 | what challenges are for | Each challenge states its target misconception (`概念 I1–I8`); lesson §10 links each misconception to its challenge | Auto: e2e renders 10 challenges | Pass |

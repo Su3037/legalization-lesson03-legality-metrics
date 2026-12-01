@@ -19,7 +19,7 @@ What it covers:
 - A live checker with step-through and pseudocode-line highlighting, a fixed-cell toggle, and repair
   comparisons (greedy snap, overlap removal, Abacus-lite, a small Abacus, and the exact optimum).
 - Four short films (a music-cut overview, a narrated explanation, a captioned deep-dive, and a narrated
-  walkthrough of the live checker); any frame can be opened in the live checker. 12 slides (PDF),
+  walkthrough of the live checker); any frame can be opened in the live checker. 13 slides (PDF),
   10 challenges graded on the resulting placement, an 8-item concept inventory, and a Python exercise
   that reports PASS / INCOMPLETE / FAIL.
 

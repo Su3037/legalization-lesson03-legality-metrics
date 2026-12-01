@@ -90,7 +90,7 @@ for (const [scheme, p] of [...PAGES.map((p) => ["light", p]), ...PAGES.map((p) =
   ok("quiz: correct answer gets an explanation", /✓/.test(fb), fb);
   // slides viewer
   await page.locator('#slides [data-a="next"]').click();
-  ok("slides: viewer pages with notes", /p2 \/ 12/.test(await page.locator("#slides .slide-page").innerText()) && (await page.locator("#slides .slide-notes-text").innerText()).length > 5);
+  ok("slides: viewer pages with notes", /p2 \/ 13/.test(await page.locator("#slides .slide-page").innerText()) && (await page.locator("#slides .slide-notes-text").innerText()).length > 5);
   // four films: each loads with metadata
   const cards = page.locator(".film-card");
   ok("films: four film cards", (await cards.count()) === 4);

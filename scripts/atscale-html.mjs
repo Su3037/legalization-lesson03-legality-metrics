@@ -6,15 +6,16 @@ const NAMES = { greedy_snap: "只取整", overlap_remove: "行内推开（教师
 const COLORS = { tetris: "#946a17", abacus_lite: "#a33b3b", abacus: "#0f6b5c" };
 const f2 = (v) => (v == null ? "–" : v.toFixed(2));
 
-function chart(S, utils, key, title, yMax) {
+export function chart(S, utils, key, title, yMax, dark = false) {
+  const ink = dark ? "#eeeadd" : "#1b2320", mut = dark ? "#a9bab3" : "#5b665f", grid = dark ? "#1d3640" : "#e8e2d6";
   const W = 460, H = 260, L = 46, R = 16, T = 30, B = 40;
   const x = (u) => L + ((u - utils[0]) / (utils.at(-1) - utils[0])) * (W - L - R);
   const y = (v) => T + (1 - v / yMax) * (H - T - B);
   const ticks = [0, yMax / 2, yMax];
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${L}" y="18" font-size="14" fill="#1b2320">${title}</text>`;
-  for (const t of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#e8e2d6"/><text x="${L - 6}" y="${y(t) + 4}" font-size="12" text-anchor="end" fill="#5b665f">${+t.toFixed(1)}</text>`;
-  for (const u of utils) s += `<text x="${x(u)}" y="${H - B + 18}" font-size="12" text-anchor="middle" fill="#5b665f">${Math.round(u * 100)}%</text>`;
-  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" font-size="12" text-anchor="middle" fill="#5b665f">利用率</text>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${L}" y="18" font-size="14" fill="${ink}">${title}</text>`;
+  for (const t of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="${grid}"/><text x="${L - 6}" y="${y(t) + 4}" font-size="12" text-anchor="end" fill="${mut}">${+t.toFixed(1)}</text>`;
+  for (const u of utils) s += `<text x="${x(u)}" y="${H - B + 18}" font-size="12" text-anchor="middle" fill="${mut}">${Math.round(u * 100)}%</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" font-size="12" text-anchor="middle" fill="${mut}">利用率</text>`;
   for (const name of ["tetris", "abacus_lite", "abacus"]) {
     const pts = S[name].filter((r) => r[key] != null).map((r) => [x(r.util), y(Math.min(r[key], yMax))]);
     if (!pts.length) continue;
@@ -55,3 +56,8 @@ export function atscaleHtml(path = "research/at-scale/atscale.json") {
 </ul>
 <p class="callout">布局是合成的，不是真实全局布局器的输出；没有固定宏单元、多行高单元和区域约束；Tetris 是简化实现。所以这些数字说明的是各方法<b>会怎样失败、代价怎样增长</b>，而不是它们在工业设计上的精确表现。复现：<code>python3 research/at-scale/legalize_at_scale.py</code>（约半分钟，结果见 <code>research/at-scale/results.md</code>）。</p>`;
 }
+
+export function atscaleData(path = "research/at-scale/atscale.json") {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+export const LEGEND = { NAMES, COLORS };

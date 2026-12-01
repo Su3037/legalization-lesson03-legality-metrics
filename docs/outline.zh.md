@@ -28,7 +28,7 @@ Module 03 · Legality Metrics（上游 `module01-03-legality-metrics`）
 - 影片 15 段（约 6 分钟，无配音、带字幕）
 - 实验台：拖动、逐步检查、修复对比、从影片任意帧打开
 - 10 个挑战 + 8 题概念检测（前测 / 后测）
-- 12 页课件（PDF）
+- 13 页课件（PDF）
 - Python 练习：starter / reference / check.py
 
 内容 CC BY 4.0，代码 MIT；改编自 Yongfu Li 的 eda-learning（CC BY 4.0）。

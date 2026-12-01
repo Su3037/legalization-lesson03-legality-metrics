@@ -1,8 +1,11 @@
-// Build the 12-slide deck: slides/out/deck.html (1920x1080 pages), slide PNGs, notes.json and
+// Build the 13-slide deck: slides/out/deck.html (1920x1080 pages), slide PNGs, notes.json and
 // deck.pdf (printed by Playwright). Figures come from the same checker/board code as the site.
 // node slides/build-slides.mjs   (needs the global or local playwright; see scripts/pw.mjs)
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { figures } from "../scripts/figures.mjs";
+import { chart, atscaleData, LEGEND } from "../scripts/atscale-html.mjs";
+const AT = atscaleData();
+const atRow = (k, u) => AT.summary[k].find((r) => r.util === u);
 import { chromium } from "../scripts/pw.mjs";
 
 const F = figures();
@@ -34,6 +37,8 @@ const SLIDES = [
     notes: "两个都合法；位移更小的线长更长。说“更好”之前先说比哪个指标。最少是 4 而且不唯一，所以挑战按状态判分（误区 I5、I7）。" },
   { title: "总和与最大值", body: `<div class="two"><div>${fig("jump")}<p>一步跳开：总 4，最大 4</p></div><div>${fig("shift")}<p>各让 2 格：总 8，最大 2</p></div></div><p>精确求解：总和最少 4（此时最大 4）；最大值最少 2（此时总和至少 6）。</p>`,
     notes: "总和与最大值不能同时最优，所以比赛和工具常常两个都报告。" },
+  { title: "放大到真实规模：芯片越满，合法化越贵", body: `<div class="two"><div>${chart(AT.summary, AT.utils, "max", "最大位移（站点），只算合法结果", Math.ceil(Math.max(...["tetris", "abacus_lite", "abacus"].flatMap((k) => AT.summary[k].map((r) => r.max ?? 0))) / 10) * 10, true)}<p class="lg">${["tetris", "abacus_lite", "abacus"].map((k) => `<span style="background:${LEGEND.COLORS[k]}"></span>${LEGEND.NAMES[k]}`).join("")}</p></div><div><ul><li>${AT.rows} 行 × ${AT.sites} 站点，利用率 50%–95%，每档 ${AT.seeds.length} 个合成布局，全部由本课检查器判定</li><li>只取整：从不合法；行内推开：不换行，50% 时也只有 ${atRow("overlap_remove", 0.5).legalRuns}/${atRow("overlap_remove", 0.5).runs} 合法</li><li>Tetris 不回头填空：90% 以上全部失败</li><li>90% 时最大位移：Abacus-lite <b>${atRow("abacus_lite", 0.9).max.toFixed(1)}</b>，Abacus <b>${atRow("abacus", 0.9).max.toFixed(1)}</b>（平方目标）</li></ul></div></div>`,
+    notes: "把本课的检查器和修复代码放大到几百个单元。越满越贵；不换行、不回头的方法会直接失败；Abacus 用位移平方做目标，最大位移低得多，这就是“总和与最大值”的大规模版本。布局是合成的，数字说明失败方式，不是工业精度。" },
   { title: "真实检查器还查什么；动手", body: `<div class="two"><div><ul><li>朝向与行匹配</li><li>限定区域、禁止放置区</li><li>单元间距、边缘规则</li><li>多行高单元</li></ul><p>gcd（461 单元）：在两边都检查的规则上，本课检查器与 OpenROAD <code>check_placement</code> 一致。</p></div><div><ul><li>实验台：拖动、逐步检查、修复对比</li><li>10 个挑战，按状态判分</li><li>Python 练习：PASS / INCOMPLETE / FAIL</li></ul><p class="url">su3037.github.io/legalization-lesson03-legality-metrics</p></div></div>`,
     notes: "误区 I8：玩具检查器通过不等于签核。最后把大家引向实验台和 Python 练习。" },
 ];
@@ -52,7 +57,7 @@ const css = `@page{size:1920px 1080px;margin:0}*{box-sizing:border-box}body{marg
 .code{counter-reset:c}.code li{font:400 30px/1.5 var(--mono);background:#081a22;border:1px solid #1d3640;border-left:2px solid #ddbd78;margin:12px 0;padding:10px 20px;border-radius:6px;color:#d8e8d8}
 .pn{position:absolute;right:92px;bottom:30px;font:700 24px var(--mono);color:#c9d3cf}.foot{position:absolute;left:92px;right:92px;bottom:30px;font-size:22px;color:#8fa3a3;border-top:1px solid #1d3640;padding-top:14px}
 .title{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}.title h2{display:none}.hero .kicker{font:400 24px var(--mono);letter-spacing:.18em;color:#8fa3a3;text-transform:uppercase}.hero h1{font:400 170px/1.1 var(--serif);color:#eeeadd;margin:20px 0;letter-spacing:.08em}.hero h1 span{color:#ddbd78}.hero .sub{font:400 52px var(--serif)}.hero .meta{font:400 28px var(--mono);color:#76cbb5}
-.url{font:400 30px var(--mono)!important;color:#76cbb5}b{color:#ddbd78;font-weight:600}`;
+.lg{font-size:26px!important;color:#c9d3cf;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.lg span{display:inline-block;width:30px;height:4px;margin-left:14px}.lg span:first-child{margin-left:0}.url{font:400 30px var(--mono)!important;color:#76cbb5}b{color:#ddbd78;font-weight:600}`;
 const fonts = "file://" + process.cwd() + "/site/assets/fonts.css";
 const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>合法吗？课件</title><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>${SLIDES.map((s, i) => `<section class="slide ${s.cls || ""}" id="s${i + 1}"><h2>${s.title}</h2>${s.cls === "title" ? s.body : `<div>${s.body}</div>`}<div class="foot">Su3037 · Legalization Lesson 03 · 合法吗？ · CC BY 4.0</div><div class="pn">p${i + 1} / ${SLIDES.length}</div></section>`).join("")}</body></html>`;
 writeFileSync(`${OUT}/deck.html`, html);

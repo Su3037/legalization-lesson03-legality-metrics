@@ -23,7 +23,7 @@ Status as of 2026-11-23. "Pass" means the check ran and met its bar; "Fail" mean
 | House style | page, films and slides match placement-lab02-hpwl | **Pass (visual review)** | Before/after screenshots in the thread; D16 |
 | Learner pre/post and think-aloud | run with 3–5 learners or "not run" | **Not run** | `docs/learner-study.md`, `/study/` |
 | Teacher feedback T01–T24 mapped to checks | table | **Pass** | `docs/teacher-feedback.md` |
-| Slides | 10–14, page numbers, notes, PDF | **Pass** | 12 slides, `Module 03 · p / 12`, notes on `/slides/`, PDF 12 pages; overflow check 0 |
+| Slides | 10–14, page numbers, notes, PDF | **Pass** | 13 slides, `Module 03 · p / 13`, notes on `/slides/`, PDF 13 pages; overflow check 0 |
 | Python package | starter / reference / fixtures / PASS·INCOMPLETE·FAIL | **Pass** | reference PASS 24/24; starter INCOMPLETE; closed-interval and float mutants FAIL |
 | Clean rebuild + Actions green | CI and Pages workflows | **Pass** | `ci` workflow green; `pages` build + deploy green (Actions tab) |
 | Deployed URL exercised by Playwright + axe-core | all checks pass | **Pass** | https://su3037.github.io/legalization-lesson03-legality-metrics/ — `pages` workflow, job `check-deployed` |

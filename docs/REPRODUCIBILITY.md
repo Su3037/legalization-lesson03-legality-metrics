@@ -26,7 +26,7 @@ for f in story concise advanced lab; do
   FILM=$f node scripts/film-stills.mjs build/stills/$f                                   # stills + determinism check
   node scripts/render-film.mjs $f media/renders/$f.zh.mp4 --audio=build/audio/$f.wav
 done
-node slides/build-slides.mjs             # 12 slides, PNGs, PDF
+node slides/build-slides.mjs             # 13 slides, PNGs, PDF
 node tests/e2e/site.mjs build/e2e.json   # every page + axe-core (light and dark) + lab/film flows
 SITE_URL=https://su3037.github.io/legalization-lesson03-legality-metrics/ node tests/e2e/site.mjs build/e2e-deployed.json
 ```
