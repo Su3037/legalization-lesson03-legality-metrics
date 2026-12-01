@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync, 
 import { join, relative, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { figures, figureHtml } from "./figures.mjs";
+import { atscaleHtml } from "./atscale-html.mjs";
 execFileSync("python3", ["scripts/build-python-lab.py"]);
 const FIGS = figures();
 
@@ -41,7 +42,8 @@ for (const f of walk("site")) {
     .replace("<!--FOOT-->", home ? foot(base) : `${foot(base)}</div>`)
     .replaceAll("{{BASE}}", base)
     .replace(/<link rel="stylesheet" href="([.\/]*)assets\/site.css">/, (m, b) => (html.includes("fonts.css") ? m : `<link rel="stylesheet" href="${b}assets/fonts.css">${m}`))
-    .replace(/<!--FIG:([a-zA-Z0-9]+)-->/g, (_, k) => figureHtml(k, FIGS));
+    .replace(/<!--FIG:([a-zA-Z0-9]+)-->/g, (_, k) => figureHtml(k, FIGS))
+    .replace("<!--ATSCALE-->", () => atscaleHtml());
   writeFileSync(dest, html);
 }
 for (const [p, hash] of Object.entries(MOVED)) {
